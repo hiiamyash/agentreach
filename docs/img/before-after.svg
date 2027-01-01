@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="548" viewBox="0 0 880 548" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="880" height="548" rx="14" fill="#191919"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">Blast radius of the lab support agent: before vs after remediation</text>
+<text x="32" y="66" font-size="14" fill="#9c9c9c">Score 420 to 9 (98% smaller). Each row has its own scale.</text>
+<text x="32" y="104" font-size="15" font-weight="600" fill="#efefef">Blast-radius score</text>
+<line x1="100" y1="114" x2="100" y2="180" stroke="#3a3a3a" stroke-width="1"/>
+<text x="88" y="137" font-size="13" text-anchor="end" fill="#9c9c9c">before</text>
+<rect x="100" y="120" width="680.0" height="24" rx="4" fill="#eb6263"/>
+<text x="790.0" y="137" font-size="14" font-weight="600" fill="#efefef">420</text>
+<text x="88" y="169" font-size="13" text-anchor="end" fill="#9c9c9c">after</text>
+<rect x="100" y="152" width="14.6" height="24" rx="4" fill="#338ced"/>
+<text x="124.6" y="169" font-size="14" font-weight="600" fill="#efefef">9</text>
+<text x="32" y="208" font-size="15" font-weight="600" fill="#efefef">Sensitive actions</text>
+<line x1="100" y1="218" x2="100" y2="284" stroke="#3a3a3a" stroke-width="1"/>
+<text x="88" y="241" font-size="13" text-anchor="end" fill="#9c9c9c">before</text>
+<rect x="100" y="224" width="680.0" height="24" rx="4" fill="#eb6263"/>
+<text x="790.0" y="241" font-size="14" font-weight="600" fill="#efefef">26</text>
+<text x="88" y="273" font-size="13" text-anchor="end" fill="#9c9c9c">after</text>
+<rect x="100" y="256" width="78.5" height="24" rx="4" fill="#338ced"/>
+<text x="188.5" y="273" font-size="14" font-weight="600" fill="#efefef">3</text>
+<text x="32" y="312" font-size="15" font-weight="600" fill="#efefef">Resources reachable</text>
+<line x1="100" y1="322" x2="100" y2="388" stroke="#3a3a3a" stroke-width="1"/>
+<text x="88" y="345" font-size="13" text-anchor="end" fill="#9c9c9c">before</text>
+<rect x="100" y="328" width="680.0" height="24" rx="4" fill="#eb6263"/>
+<text x="790.0" y="345" font-size="14" font-weight="600" fill="#efefef">12</text>
+<text x="88" y="377" font-size="13" text-anchor="end" fill="#9c9c9c">after</text>
+<rect x="100" y="360" width="170.0" height="24" rx="4" fill="#338ced"/>
+<text x="280.0" y="377" font-size="14" font-weight="600" fill="#efefef">3</text>
+<text x="32" y="416" font-size="15" font-weight="600" fill="#efefef">Identities reachable</text>
+<line x1="100" y1="426" x2="100" y2="492" stroke="#3a3a3a" stroke-width="1"/>
+<text x="88" y="449" font-size="13" text-anchor="end" fill="#9c9c9c">before</text>
+<rect x="100" y="432" width="680.0" height="24" rx="4" fill="#eb6263"/>
+<text x="790.0" y="449" font-size="14" font-weight="600" fill="#efefef">2</text>
+<text x="88" y="481" font-size="13" text-anchor="end" fill="#9c9c9c">after</text>
+<rect x="100" y="464" width="340.0" height="24" rx="4" fill="#338ced"/>
+<text x="450.0" y="481" font-size="14" font-weight="600" fill="#efefef">1</text>
+<text x="32" y="532" font-size="12" fill="#9c9c9c">Source: agentreach demo, remediation/comparison.json (credential reach, policy and boundary applied)</text>
+</svg>

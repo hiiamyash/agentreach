@@ -1,4 +1,13 @@
-# AgentReach
+<p align="center">
+  <img src="docs/img/logo.svg" alt="AgentReach: map, shrink and monitor what AI agents can reach in AWS" width="880">
+</p>
+
+<p align="center">
+  <a href="https://github.com/hiiamyash/agentreach/actions/workflows/ci.yml"><img src="https://github.com/hiiamyash/agentreach/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.13-blue" alt="Python 3.11 | 3.13">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-green" alt="License: Apache-2.0">
+  <img src="https://img.shields.io/badge/AWS-IAM%20%C2%B7%20CloudTrail%20%C2%B7%20Bedrock-orange" alt="AWS: IAM, CloudTrail, Bedrock">
+</p>
 
 **What can your AI agent actually do in your AWS account, if someone else writes its input?**
 
@@ -19,6 +28,10 @@ flowchart LR
 
 ## Results on the included lab
 
+<p align="center">
+  <img src="docs/img/before-after.svg" alt="Bar chart: blast-radius score 420 before, 9 after; sensitive actions 26 to 3; resources 12 to 3; identities 2 to 1" width="760">
+</p>
+
 | | Before | After `agentreach remediate` |
 |---|---:|---:|
 | Blast-radius score | **420** | **9** (−98%) |
@@ -35,7 +48,29 @@ make install
 make demo          # or: .venv/bin/agentreach demo
 ```
 
+## See it run
+
+The screenshots below are real output from `agentreach demo`
+(regenerate them with `.venv/bin/python scripts/readme_images.py`).
+
+**Analyze:** one poisoned document is enough to reach destructive actions, and
+`update_automation` opens an escalation path to a stronger role.
+
+<img src="docs/img/terminal-analyze.svg" alt="agentreach analyze output: score 420, 1 critical and 3 high findings">
+
+**Remediate:** a least-privilege policy and boundary generated from 7 days of normal CloudTrail activity.
+
+<img src="docs/img/terminal-remediate.svg" alt="agentreach remediate output: blast radius 420 to 9">
+
+**Detect:** every step of the original attack raises an alert, each mapped to MITRE ATT&CK.
+
+<img src="docs/img/terminal-detect.svg" alt="agentreach detect output: 8 alerts from 7 rules">
+
 ## What it does
+
+<p align="center">
+  <img src="docs/img/pipeline.svg" alt="Pipeline: discover, analyze, remediate, prove, detect" width="900">
+</p>
 
 | Stage | Command | Output |
 |---|---|---|
@@ -107,6 +142,7 @@ agentreach/            the tool
   remediate/           CloudTrail parsing, policy generation, before/after comparison
   detect/              baseline-aware detection engine
 rules/sigma/           6 Sigma rules (2 correlations) for SIEMs
+docs/img/              README images; scripts/readme_images.py regenerates the demo ones
 lab/                   Terraform lab, vulnerable agent, offline (moto) mirror, scenarios
 tests/                 26 tests, including an end-to-end "fix blocks the attack" test
 ```

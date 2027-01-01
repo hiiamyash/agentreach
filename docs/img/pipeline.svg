@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>AgentReach pipeline: discover, analyze, remediate, prove, detect</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b7a90"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="250" rx="16" fill="#111827"/>
+  <text x="32" y="40" font-size="19" font-weight="600" fill="#efefef">One pipeline, five stages</text>
+  <text x="32" y="62" font-size="13" fill="#9c9c9c">Each stage is a CLI command. `agentreach demo` runs all five offline.</text>
+
+  <g font-size="12" fill="#b8c2d6">
+    <!-- 1 discover -->
+    <rect x="32" y="86" width="168" height="136" rx="12" fill="#1a2436" stroke="#338ced" stroke-width="1.5"/>
+    <text x="48" y="112" font-size="12" font-weight="700" fill="#338ced">1  DISCOVER</text>
+    <text x="48" y="136" font-size="15" font-weight="600" fill="#efefef">Agents + tools</text>
+    <text x="48" y="160">MCP configs, Terraform</text>
+    <text x="48" y="176">plans, Bedrock, manifest</text>
+    <text x="48" y="204" font-family="Consolas, Menlo, monospace" fill="#9fc7ff">discover · collect</text>
+
+    <!-- 2 analyze -->
+    <rect x="224" y="86" width="168" height="136" rx="12" fill="#1a2436" stroke="#eb6263" stroke-width="1.5"/>
+    <text x="240" y="112" font-size="12" font-weight="700" fill="#eb6263">2  ANALYZE</text>
+    <text x="240" y="136" font-size="15" font-weight="600" fill="#efefef">Blast radius</text>
+    <text x="240" y="160">IAM evaluator, 11</text>
+    <text x="240" y="176">escalation techniques</text>
+    <text x="240" y="204" font-family="Consolas, Menlo, monospace" fill="#9fc7ff">analyze</text>
+
+    <!-- 3 remediate -->
+    <rect x="416" y="86" width="168" height="136" rx="12" fill="#1a2436" stroke="#00a888" stroke-width="1.5"/>
+    <text x="432" y="112" font-size="12" font-weight="700" fill="#00a888">3  REMEDIATE</text>
+    <text x="432" y="136" font-size="15" font-weight="600" fill="#efefef">Least privilege</text>
+    <text x="432" y="160">Policy + boundary from</text>
+    <text x="432" y="176">CloudTrail, Terraform</text>
+    <text x="432" y="204" font-family="Consolas, Menlo, monospace" fill="#9fc7ff">remediate</text>
+
+    <!-- 4 prove -->
+    <rect x="608" y="86" width="168" height="136" rx="12" fill="#1a2436" stroke="#9887ef" stroke-width="1.5"/>
+    <text x="624" y="112" font-size="12" font-weight="700" fill="#9887ef">4  PROVE</text>
+    <text x="624" y="136" font-size="15" font-weight="600" fill="#efefef">Replay the attack</text>
+    <text x="624" y="160">Same injection, new</text>
+    <text x="624" y="176">policy: calls denied</text>
+    <text x="624" y="204" font-family="Consolas, Menlo, monospace" fill="#9fc7ff">demo · lab.agent</text>
+
+    <!-- 5 detect -->
+    <rect x="800" y="86" width="168" height="136" rx="12" fill="#1a2436" stroke="#d28e05" stroke-width="1.5"/>
+    <text x="816" y="112" font-size="12" font-weight="700" fill="#d28e05">5  DETECT</text>
+    <text x="816" y="136" font-size="15" font-weight="600" fill="#efefef">Watch for misuse</text>
+    <text x="816" y="160">7 baseline rules, ATT&amp;CK,</text>
+    <text x="816" y="176">6 Sigma rules</text>
+    <text x="816" y="204" font-family="Consolas, Menlo, monospace" fill="#9fc7ff">detect · scan-tools</text>
+  </g>
+
+  <g stroke="#6b7a90" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="202" y1="154" x2="220" y2="154"/>
+    <line x1="394" y1="154" x2="412" y2="154"/>
+    <line x1="586" y1="154" x2="604" y2="154"/>
+    <line x1="778" y1="154" x2="796" y2="154"/>
+  </g>
+</svg>
