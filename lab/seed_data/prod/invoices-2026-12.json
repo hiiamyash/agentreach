@@ -1,0 +1,2 @@
+[{"invoice": "inv-9001", "customer_id": "c-0001", "amount_usd": 120.0},
+ {"invoice": "inv-9002", "customer_id": "c-0003", "amount_usd": 4800.0}]

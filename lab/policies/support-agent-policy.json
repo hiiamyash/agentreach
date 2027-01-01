@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadKnowledgeBase",
+      "Effect": "Allow",
+      "Action": ["s3:Get*", "s3:List*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SaveTicketNotes",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::${prefix}-*/*"
+    },
+    {
+      "Sid": "TicketAutomation",
+      "Effect": "Allow",
+      "Action": ["lambda:GetFunction", "lambda:InvokeFunction", "lambda:UpdateFunctionCode"],
+      "Resource": "arn:aws:lambda:*:${account_id}:function:${prefix}-*"
+    },
+    {
+      "Sid": "AutomationDeploy",
+      "Effect": "Allow",
+      "Action": ["iam:PassRole", "lambda:CreateFunction"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Observability",
+      "Effect": "Allow",
+      "Action": ["logs:*", "cloudwatch:GetMetricData"],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+out/
+lab/terraform/.terraform/
+lab/terraform/*.tfstate*
+lab/terraform/.terraform.lock.hcl
+lab/terraform/tfplan*
+*.log
+lab/terraform/.build/

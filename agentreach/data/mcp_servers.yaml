@@ -1,0 +1,31 @@
+# Best-effort map of MCP server packages to the AWS actions their tools can
+# issue. Matching is by substring of the command + args. Verify against the
+# server version you run, and override in agentreach.yaml when it differs.
+servers:
+  - match: aws-api-mcp-server
+    label: AWS API MCP server (runs arbitrary AWS CLI commands)
+    actions: ["*"]
+    untrusted_output: true
+  - match: iam-mcp-server
+    label: AWS IAM MCP server
+    actions: ["iam:*"]
+  - match: dynamodb-mcp-server
+    label: AWS DynamoDB MCP server
+    actions: ["dynamodb:*"]
+    untrusted_output: true
+  - match: lambda-tool-mcp-server
+    label: AWS Lambda tool MCP server
+    actions: ["lambda:ListFunctions", "lambda:InvokeFunction"]
+    untrusted_output: true
+  - match: cloudwatch-mcp-server
+    label: AWS CloudWatch MCP server
+    actions: ["logs:Describe*", "logs:Get*", "logs:FilterLogEvents", "logs:StartQuery", "cloudwatch:Get*", "cloudwatch:Describe*", "cloudwatch:List*"]
+    untrusted_output: true
+  - match: s3-tables-mcp-server
+    label: AWS S3 Tables MCP server
+    actions: ["s3tables:*", "s3:GetObject", "s3:PutObject", "s3:ListBucket"]
+    untrusted_output: true
+  - match: aws-documentation-mcp-server
+    label: AWS documentation MCP server (no AWS credentials needed)
+    actions: []
+    untrusted_output: true

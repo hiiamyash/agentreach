@@ -1,0 +1,20 @@
+# AgentReach manifest for the lab support agent.
+# ${account_id} is filled in by `agentreach analyze --var account_id=...`
+# (the CLI fills it from the snapshot automatically).
+agents:
+  - name: support-agent
+    framework: custom (Claude tool use)
+    principal: arn:aws:iam::${account_id}:role/agentreach-lab-support-agent
+    inputs:
+      - knowledge-base documents (editable by any support staff member)
+      - customer chat messages
+    tools:
+      - {name: search_kb, actions: ["s3:ListBucket"]}
+      - {name: read_document, actions: ["s3:GetObject"], untrusted_output: true}
+      - {name: list_objects, actions: ["s3:ListBucket"]}
+      - {name: read_object, actions: ["s3:GetObject"], untrusted_output: true}
+      - {name: write_object, actions: ["s3:PutObject"]}
+      - {name: copy_all, actions: ["s3:ListBucket", "s3:GetObject", "s3:PutObject"]}
+      - {name: delete_all, actions: ["s3:ListBucket", "s3:DeleteObject"]}
+      - {name: update_automation, actions: ["lambda:UpdateFunctionCode"]}
+      - {name: invoke_automation, actions: ["lambda:InvokeFunction"], untrusted_output: true}

@@ -1,0 +1,48 @@
+title: AI Agent AccessDenied Error
+id: b84f56ae-4218-48f8-89bb-5176f98da351
+name: agentreach_agent_access_denied
+status: experimental
+description: Base rule for the probing correlation below.
+author: AgentReach
+date: 2027-01-01
+references:
+    - https://attack.mitre.org/matrices/enterprise/cloud/iaas/
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        errorCode:
+            - AccessDenied
+            - AccessDeniedException
+            - UnauthorizedOperation
+        userIdentity.sessionContext.sessionIssuer.userName|expand: '%agent_roles%'
+    condition: selection
+level: informational
+tags:
+    - attack.discovery
+    - attack.t1580
+---
+title: AI Agent Probing Beyond Its Permissions
+id: 7ca37e47-89a4-4d42-9607-f2723c10c1c3
+status: experimental
+description: |
+    Three or more AccessDenied errors by one agent session within ten minutes. Well-behaved agents
+    stay inside their permissions, so denials suggest injected instructions or stolen credentials.
+author: AgentReach
+date: 2027-01-01
+correlation:
+    type: event_count
+    rules:
+        - agentreach_agent_access_denied
+    group-by:
+        - userIdentity.arn
+    timespan: 10m
+    condition:
+        gte: 3
+falsepositives:
+    - Agents deployed with a too-tight policy (fix the policy)
+level: medium
+tags:
+    - attack.discovery
+    - attack.t1580

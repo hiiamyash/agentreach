@@ -1,0 +1,30 @@
+title: AI Agent Identity Changed Lambda Code or Configuration
+id: 9cdda272-a4d8-4685-b2d9-f58ce89c100a
+status: experimental
+description: |
+    An AI agent's IAM role created or modified a Lambda function. Agents rarely deploy code;
+    a prompt-injected agent can use it to run attacker code as the function's role.
+author: AgentReach
+date: 2027-01-01
+references:
+    - https://attack.mitre.org/matrices/enterprise/cloud/iaas/
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: lambda.amazonaws.com
+        eventName|startswith:
+            - CreateFunction
+            - UpdateFunctionCode
+            - UpdateFunctionConfiguration
+            - AddPermission
+        userIdentity.sessionContext.sessionIssuer.userName|expand: '%agent_roles%'
+    condition: selection
+falsepositives:
+    - Agents whose documented job is deploying functions
+level: critical
+tags:
+    - attack.execution
+    - attack.t1648
+    - attack.privilege-escalation

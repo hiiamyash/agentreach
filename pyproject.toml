@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentreach"
+version = "0.1.0"
+description = "Map what AI agents can actually reach in AWS - prompt input to tool to IAM role to resource - then shrink it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "boto3>=1.34",
+  "networkx>=3.2",
+  "pyyaml>=6.0",
+  "click>=8.1",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+agent = ["anthropic[bedrock]>=2.0"]
+dev = ["pytest>=8", "moto[iam,s3,sts,secretsmanager,lambda]>=5.0"]
+
+[project.scripts]
+agentreach = "agentreach.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentreach*", "lab*"]
+
+[tool.setuptools.package-data]
+agentreach = ["data/*.yaml"]
+lab = ["policies/*.json", "seed_data/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

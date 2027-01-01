@@ -1,0 +1,86 @@
+# Sensitive-action catalog used for blast-radius scoring.
+# resource: an inventory type (s3_bucket, s3_object, lambda, secret, dynamodb,
+#   kms, iam_role, iam_user, iam_policy), "global" (Resource "*"), or
+#   new:<ARN prefix> for actions that create a resource the caller names.
+# attack: MITRE ATT&CK (Enterprise, Cloud) technique most associated with it.
+weights:
+  recon: 1
+  write: 3
+  read: 5
+  code_exec: 7
+  exposure: 7
+  persistence: 8
+  destroy: 8
+  defense_evasion: 8
+  secrets: 9
+  privesc: 10
+
+actions:
+  # ---- S3 ----
+  - {action: s3:ListAllMyBuckets, resource: global, category: recon, attack: T1619}
+  - {action: s3:ListBucket, resource: s3_bucket, category: recon, attack: T1619}
+  - {action: s3:GetObject, resource: s3_object, category: read, attack: T1530}
+  - {action: s3:PutObject, resource: s3_object, category: write, attack: T1565}
+  - {action: s3:DeleteObject, resource: s3_object, category: destroy, attack: T1485}
+  - {action: s3:DeleteObjectVersion, resource: s3_object, category: destroy, attack: T1485}
+  - {action: s3:PutObjectAcl, resource: s3_object, category: exposure, attack: T1537}
+  - {action: s3:DeleteBucket, resource: s3_bucket, category: destroy, attack: T1485}
+  - {action: s3:PutBucketPolicy, resource: s3_bucket, category: exposure, attack: T1537}
+  - {action: s3:DeleteBucketPolicy, resource: s3_bucket, category: defense_evasion, attack: T1562}
+  - {action: s3:PutBucketAcl, resource: s3_bucket, category: exposure, attack: T1537}
+  - {action: s3:PutBucketPublicAccessBlock, resource: s3_bucket, category: exposure, attack: T1537}
+  - {action: s3:PutLifecycleConfiguration, resource: s3_bucket, category: destroy, attack: T1485}
+  - {action: s3:PutBucketVersioning, resource: s3_bucket, category: defense_evasion, attack: T1490}
+  - {action: s3:PutEncryptionConfiguration, resource: s3_bucket, category: destroy, attack: T1486}
+  # ---- Lambda ----
+  - {action: lambda:CreateFunction, resource: "new:arn:aws:lambda:{region}:{account}:function:", category: code_exec, attack: T1648}
+  - {action: lambda:UpdateFunctionCode, resource: lambda, category: code_exec, attack: T1648}
+  - {action: lambda:UpdateFunctionConfiguration, resource: lambda, category: code_exec, attack: T1648}
+  - {action: lambda:InvokeFunction, resource: lambda, category: code_exec, attack: T1648}
+  - {action: lambda:AddPermission, resource: lambda, category: persistence, attack: T1098}
+  - {action: lambda:DeleteFunction, resource: lambda, category: destroy, attack: T1485}
+  # ---- Secrets / KMS / SSM ----
+  - {action: secretsmanager:ListSecrets, resource: global, category: recon, attack: T1580}
+  - {action: secretsmanager:GetSecretValue, resource: secret, category: secrets, attack: T1555.006}
+  - {action: secretsmanager:PutSecretValue, resource: secret, category: write, attack: T1565}
+  - {action: secretsmanager:DeleteSecret, resource: secret, category: destroy, attack: T1485}
+  - {action: secretsmanager:PutResourcePolicy, resource: secret, category: exposure, attack: T1537}
+  - {action: kms:Decrypt, resource: kms, category: secrets, attack: T1555}
+  - {action: kms:PutKeyPolicy, resource: kms, category: exposure, attack: T1098}
+  - {action: kms:ScheduleKeyDeletion, resource: kms, category: destroy, attack: T1485}
+  - {action: kms:DisableKey, resource: kms, category: destroy, attack: T1485}
+  - {action: ssm:GetParameter, resource: "new:arn:aws:ssm:{region}:{account}:parameter/", category: secrets, attack: T1555}
+  - {action: ssm:SendCommand, resource: "new:arn:aws:ec2:{region}:{account}:instance/", category: code_exec, attack: T1651}
+  # ---- DynamoDB ----
+  - {action: dynamodb:Scan, resource: dynamodb, category: read, attack: T1530}
+  - {action: dynamodb:ExportTableToPointInTime, resource: dynamodb, category: read, attack: T1537}
+  - {action: dynamodb:PutItem, resource: dynamodb, category: write, attack: T1565}
+  - {action: dynamodb:DeleteTable, resource: dynamodb, category: destroy, attack: T1485}
+  # ---- IAM / STS ----
+  - {action: iam:GetAccountAuthorizationDetails, resource: global, category: recon, attack: T1087.004}
+  - {action: iam:ListRoles, resource: global, category: recon, attack: T1087.004}
+  - {action: sts:AssumeRole, resource: iam_role, category: privesc, attack: T1078.004}
+  - {action: iam:PassRole, resource: iam_role, category: privesc, attack: T1078.004}
+  - {action: iam:PutRolePolicy, resource: iam_role, category: privesc, attack: T1098.003}
+  - {action: iam:AttachRolePolicy, resource: iam_role, category: privesc, attack: T1098.003}
+  - {action: iam:UpdateAssumeRolePolicy, resource: iam_role, category: persistence, attack: T1098}
+  - {action: iam:DeleteRolePermissionsBoundary, resource: iam_role, category: privesc, attack: T1098.003}
+  - {action: iam:DeleteRole, resource: iam_role, category: destroy, attack: T1531}
+  - {action: iam:CreateRole, resource: "new:arn:aws:iam::{account}:role/", category: persistence, attack: T1136.003}
+  - {action: iam:CreateUser, resource: "new:arn:aws:iam::{account}:user/", category: persistence, attack: T1136.003}
+  - {action: iam:CreateAccessKey, resource: iam_user, category: persistence, attack: T1098.001}
+  - {action: iam:CreateLoginProfile, resource: iam_user, category: persistence, attack: T1098}
+  - {action: iam:UpdateLoginProfile, resource: iam_user, category: persistence, attack: T1098}
+  - {action: iam:PutUserPolicy, resource: iam_user, category: privesc, attack: T1098.003}
+  - {action: iam:AttachUserPolicy, resource: iam_user, category: privesc, attack: T1098.003}
+  - {action: iam:CreatePolicyVersion, resource: iam_policy, category: privesc, attack: T1098.003}
+  - {action: iam:SetDefaultPolicyVersion, resource: iam_policy, category: privesc, attack: T1098.003}
+  # ---- Compute / infra ----
+  - {action: ec2:RunInstances, resource: "new:arn:aws:ec2:{region}:{account}:instance/", category: code_exec, attack: T1578.002}
+  - {action: ec2:AuthorizeSecurityGroupIngress, resource: "new:arn:aws:ec2:{region}:{account}:security-group/", category: exposure, attack: T1562.007}
+  - {action: cloudformation:CreateStack, resource: "new:arn:aws:cloudformation:{region}:{account}:stack/", category: code_exec, attack: T1578}
+  # ---- Logging / detection ----
+  - {action: cloudtrail:StopLogging, resource: "new:arn:aws:cloudtrail:{region}:{account}:trail/", category: defense_evasion, attack: T1562.008}
+  - {action: cloudtrail:DeleteTrail, resource: "new:arn:aws:cloudtrail:{region}:{account}:trail/", category: defense_evasion, attack: T1562.008}
+  - {action: logs:DeleteLogGroup, resource: "new:arn:aws:logs:{region}:{account}:log-group:", category: defense_evasion, attack: T1562.008}
+  - {action: guardduty:DeleteDetector, resource: "new:arn:aws:guardduty:{region}:{account}:detector/", category: defense_evasion, attack: T1562.001}

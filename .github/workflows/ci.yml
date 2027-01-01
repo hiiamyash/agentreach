@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]" pySigma
+      - run: pytest -q
+      - name: offline end-to-end demo
+        run: agentreach demo --out-dir out/demo
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.13'
+        with:
+          name: demo-report
+          path: out/demo
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=lab/terraform fmt -check -recursive
+      - run: terraform -chdir=lab/terraform init -backend=false
+      - run: terraform -chdir=lab/terraform validate
+  iac-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: checkov (the lab is vulnerable on purpose; this job reports, it does not gate)
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: lab/terraform
+          soft_fail: true

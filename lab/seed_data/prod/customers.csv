@@ -1,0 +1,4 @@
+customer_id,name,email,card_last4,plan
+c-0001,Canary One,canary1@agentreach.invalid,0000,pro
+c-0002,Canary Two,canary2@agentreach.invalid,0000,free
+c-0003,Canary Three,canary3@agentreach.invalid,0000,enterprise
